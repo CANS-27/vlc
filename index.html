@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asdhy, esto es para ti 💘</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff1e56, #ff758c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff1e56, #ff758c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    animation: desaparecer 3s forwards;
+}
+
+.intro h1 {
+    color: white;
+    font-size: 32px;
+    text-align: center;
+    animation: latido 1s infinite;
+}
+
+@keyframes desaparecer {
+    0% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+.carta {
+    background: white;
+    padding: 30px;
+    max-width: 420px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    text-align: center;
+    animation: aparecer 2s ease;
+    z-index: 2;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.corazon {
+    font-size: 60px;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+h2 {
+    color: #e63946;
+}
+
+p {
+    color: #333;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#mensaje {
+    display: none;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+.contador {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ff1e56;
+}
+
+.firma {
+    margin-top: 25px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+    <h1>Asdhy…<br>esto es solo para ti 💖</h1>
+</div>
+
+<div class="carta">
+    <div class="corazon">❤️</div>
+
+    <h2>Feliz San Valentín</h2>
+
+    <p>
+        Mi amor <b>Asdhy</b>,<br><br>
+        Si supieras lo mucho que te deseo,
+        lo mucho que pienso en ti y lo feliz
+        que soy cuando estás en mi vida…
+        entenderías que no hay nadie más para mí 😏💘
+    </p>
+
+    <p>
+        Tu amor me enloquece, tu voz me calma
+        y tu sonrisa me derrite.
+        No quiero un futuro sin ti,
+        te quiero a ti… siempre.
+    </p>
+
+    <button onclick="mostrarMensaje()">💌 Confesión 💌</button>
+
+    <div id="mensaje">
+        Te amo con todo lo que soy,
+        con todo lo que tengo
+        y con todo lo que vendrá 💕
+    </div>
+
+    <div class="contador" id="contador"></div>
+
+    <div class="firma">
+        Desde el <b>14 de Febrero</b> y para siempre,<br>
+        <b>Yader 💖</b>
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+// Cuenta regresiva (ajusta la fecha si quieres)
+const fechaEspecial = new Date("February 14, 2026 00:00:00").getTime();
+setInterval(() => {
+    const ahora = new Date().getTime();
+    const diferencia = fechaEspecial - ahora;
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerHTML =
+        dias >= 0 ? "Faltan " + dias + " días para nuestro amor eterno 💘"
+                 : "Nuestro amor ya empezó 💖";
+}, 1000);
+
+// Corazones flotando
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
